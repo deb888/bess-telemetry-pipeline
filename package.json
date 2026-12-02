@@ -1,0 +1,35 @@
+{
+  "name": "bess-telemetry-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BESS/SCADA telemetry ingestion for AWS IoT Core and IoT SiteWise",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run test/unit",
+    "test:e2e": "vitest run test/e2e",
+    "e2e:local": "tsx scripts/run-local-e2e.ts",
+    "simulate": "tsx src/index.ts simulate",
+    "verify:terraform": "bash scripts/verify-terraform.sh"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1183.0",
+    "@aws-sdk/client-iotsitewise": "^3.1183.0",
+    "@aws-sdk/client-sqs": "^3.1183.0",
+    "@aws-sdk/lib-dynamodb": "^3.1183.0",
+    "mqtt": "^5.17.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

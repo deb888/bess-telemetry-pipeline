@@ -1,0 +1,25 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: bess-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: sts,iam,s3,sqs,dynamodb,lambda,logs,cloudformation,iot
+      AWS_DEFAULT_REGION: us-east-1
+      # AWS IoT requires a paid LocalStack Base plan; IoT Data requires Ultimate.
+      # Without a token, keep enable_iot = false in locals.tfvars.local.
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+      DEBUG: "0"
+    volumes:
+      - "./init-hooks:/etc/localstack/init/ready.d"
+      - "localstack-data:/var/lib/localstack"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  localstack-data:

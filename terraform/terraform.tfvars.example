@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars for a real AWS deployment.
+project                 = "bess"
+environment             = "dev"
+aws_region              = "us-east-1"
+use_localstack          = false
+localstack_endpoints    = {}
+enable_sitewise         = false
+enable_iot              = true
+archive_retention_days  = 90
+lambda_memory_size      = 512
+lambda_timeout          = 60
+log_retention_days      = 14
+lambda_runtime          = "nodejs20.x"
+lambda_handler          = "index.handler"
+
+# No credentials or certificates belong in this file. If you want a device
+# certificate, pass the CSR at plan time, e.g. -var-file=device-csr.tfvars.
