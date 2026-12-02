@@ -1,0 +1,18 @@
+# Copy to locals.tfvars.local and use with -var-file=locals.tfvars.local.
+use_localstack       = true
+enable_iot           = false
+enable_sitewise      = false
+aws_region           = "us-east-1"
+
+localstack_endpoints = {
+  sts            = "http://localhost:4566"
+  iam            = "http://localhost:4566"
+  s3             = "http://localhost:4566"
+  sqs            = "http://localhost:4566"
+  dynamodb       = "http://localhost:4566"
+  lambda         = "http://localhost:4566"
+  logs           = "http://localhost:4566"
+  cloudwatch     = "http://localhost:4566"
+  cloudformation = "http://localhost:4566"
+  iot            = "http://localhost:4566"
+}

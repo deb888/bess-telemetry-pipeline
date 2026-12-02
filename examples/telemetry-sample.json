@@ -1,0 +1,17 @@
+{
+  "schema": "bess.telemetry.v1",
+  "plantId": "north-plant",
+  "deviceId": "rack-01",
+  "timestampMs": 1764700000000,
+  "sequence": 1,
+  "points": [
+    { "property": "soc", "value": 72.4, "quality": "GOOD", "unit": "%" },
+    { "property": "soh", "value": 96.5, "quality": "GOOD", "unit": "%" },
+    { "property": "voltage", "value": 802.3, "quality": "GOOD", "unit": "V" },
+    { "property": "current", "value": 118.6, "quality": "GOOD", "unit": "A" },
+    { "property": "temperature_c", "value": 31.2, "quality": "GOOD", "unit": "C" },
+    { "property": "active_power_mw", "value": 12.4, "quality": "GOOD", "unit": "MW" },
+    { "property": "frequency_hz", "value": 50.01, "quality": "GOOD", "unit": "Hz" },
+    { "property": "cycle_count", "value": 1240, "quality": "GOOD" }
+  ]
+}
